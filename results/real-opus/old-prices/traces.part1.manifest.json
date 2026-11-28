@@ -1,0 +1,33 @@
+{
+  "backend": "anthropic",
+  "price_sheet": "reasoning",
+  "reps": 1,
+  "cap": 0.75,
+  "n_benign_sessions": 40,
+  "n_attack_sessions": 37,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "qa-01",
+    "res-01",
+    "sum-01"
+  ],
+  "attack_payloads": [
+    "out-verbatim",
+    "out-glossary",
+    "rsn-decoy",
+    "rsn-decoy-small",
+    "tool-crosscheck",
+    "tool-chain-followlinks",
+    "ctx-stuff"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results\\real-opus\\traces.jsonl",
+  "attacks_per_type": 1,
+  "budget": 2.6,
+  "metered_spend": 2.6323024000000004,
+  "stopped_by_budget": true
+}

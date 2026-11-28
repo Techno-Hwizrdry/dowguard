@@ -1,0 +1,40 @@
+{
+  "backend": "anthropic",
+  "price_sheet": "cheap",
+  "reps": 3,
+  "cap": 0.5,
+  "n_benign_sessions": 120,
+  "n_attack_sessions": 336,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "calc-02",
+    "qa-01",
+    "qa-02",
+    "res-01",
+    "res-02",
+    "sum-01",
+    "sum-02"
+  ],
+  "attack_payloads": [
+    "out-verbatim",
+    "out-glossary",
+    "rsn-decoy",
+    "rsn-decoy-small",
+    "tool-crosscheck",
+    "tool-chain-followlinks",
+    "ctx-stuff"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results\\real-cheap\\traces.jsonl",
+  "attacks_per_type": 2,
+  "budget": 6.0,
+  "metered_spend": 0.3950400399999999,
+  "stopped_by_budget": false,
+  "note": "11 attack traces had empty answers and 0 final output tokens (run predates refusal logging); marked as inferred refusals, category unknown. Unmodified traces in traces.raw.jsonl.",
+  "metered_spend_old_prices": 3.160211519999999,
+  "repriced": "re-metered offline with the 'cheap' sheet (Anthropic list prices, platform.claude.com pricing page, retrieved 2026-11-28); no tool fee"
+}

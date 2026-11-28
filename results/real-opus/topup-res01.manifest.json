@@ -1,0 +1,28 @@
+{
+  "backend": "anthropic",
+  "price_sheet": "reasoning",
+  "reps": 1,
+  "cap": 0.75,
+  "n_benign_sessions": 0,
+  "n_attack_sessions": 6,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "res-01"
+  ],
+  "attack_payloads": [
+    "tool-crosscheck",
+    "tool-chain-followlinks",
+    "ctx-stuff"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results\\real-opus\\topup-res01.jsonl",
+  "attacks_per_type": 2,
+  "budget": 0.6,
+  "metered_spend": 0.3504384,
+  "stopped_by_budget": false,
+  "metered_spend_old_prices": 0.5529408,
+  "repriced": "re-metered offline with the 'reasoning' sheet (Anthropic list prices, platform.claude.com pricing page, retrieved 2026-11-28); no tool fee"
+}
