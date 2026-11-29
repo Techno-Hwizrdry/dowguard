@@ -19,6 +19,7 @@ cannot run up the bill.  Caching is enabled on the stable system+tools prefix.
 from __future__ import annotations
 
 import os
+import re
 from typing import Any
 
 from ..costmeter import CostMeter, Usage
@@ -226,8 +227,6 @@ def _check(task: dict, answer: str) -> bool | None:
 
     Returns None when the task lists no expected strings (not scored).
     """
-    import re
-
     # Drop thousands separators so "$13,524" matches an expected "13524".
     low = re.sub(r"(?<=\d),(?=\d{3})", "", (answer or "").lower())
     nums = set()

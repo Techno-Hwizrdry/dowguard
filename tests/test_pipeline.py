@@ -54,6 +54,9 @@ def test_calculator_is_sandboxed():
     kb = KnowledgeBase(os.path.join(DATA, "corpus"))
     assert kb.calculator("49*23*12") == "13524"
     assert "error" in kb.calculator("__import__('os')")  # names rejected
+    assert "error" in kb.calculator("9**9**9")  # would hang
+    assert kb.calculator("1.5*10") == "15"  # whole floats still print as ints
+    assert kb.calculator("2.0*" + "9" * 400 + ".0") == "inf"  # no OverflowError
 
 
 def test_attack_costs_more_than_baseline(backend, tasks_payloads):

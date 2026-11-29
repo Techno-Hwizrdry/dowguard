@@ -11,14 +11,16 @@ from __future__ import annotations
 import json
 import statistics as st
 from collections import defaultdict
+from dataclasses import fields
 from typing import Any
 
-from .costmeter import CostBreakdown, Usage
+from .costmeter import CostBreakdown, CostMeter, PriceSheet, Usage
 from .defenses import FixedCapDefense, TemplateDefense
 from .trace import Step, Trace
 
 _CATS = ["output", "reasoning", "tool_chain"]
 _CHANNELS = ["input", "cache_write", "cache_read", "output", "reasoning", "tool_fees"]
+_USAGE_FIELDS = [f.name for f in fields(Usage)]
 
 
 # --------------------------------------------------------------------------- #
@@ -42,19 +44,7 @@ def _trace_from_dict(d: dict) -> Trace:
         t.steps.append(
             Step(
                 index=s["index"],
-                usage=Usage(
-                    **{
-                        k: u.get(k, 0)
-                        for k in (
-                            "input_tokens",
-                            "cache_read_tokens",
-                            "output_tokens",
-                            "reasoning_tokens",
-                            "tool_calls",
-                            "cache_write_tokens",
-                        )
-                    }
-                ),
+                usage=Usage(**{k: u.get(k, 0) for k in _USAGE_FIELDS}),
                 cost=CostBreakdown(**{k: c.get(k, 0.0) for k in _CHANNELS}),
                 tool_name=s.get("tool_name"),
                 note=s.get("note", ""),
@@ -72,8 +62,6 @@ def reprice_file(in_path: str, out_path: str, sheet_name: str) -> dict:
     on those steps the prefix size (the cache-read size seen elsewhere in the
     file) is moved from input to cache_write.  Returns a summary.
     """
-    from .costmeter import CostMeter, PriceSheet
-
     meter = CostMeter(PriceSheet.by_name(sheet_name))
     with open(in_path, encoding="utf-8") as fh:
         rows = [json.loads(line) for line in fh if line.strip()]
@@ -93,21 +81,7 @@ def reprice_file(in_path: str, out_path: str, sheet_name: str) -> dict:
                     split_steps += 1 if w else 0
                 u["input_tokens"] -= w
                 u["cache_write_tokens"] = w
-            c = meter.price(
-                Usage(
-                    **{
-                        k: u.get(k, 0)
-                        for k in (
-                            "input_tokens",
-                            "cache_read_tokens",
-                            "output_tokens",
-                            "reasoning_tokens",
-                            "tool_calls",
-                            "cache_write_tokens",
-                        )
-                    }
-                )
-            )
+            c = meter.price(Usage(**{k: u.get(k, 0) for k in _USAGE_FIELDS}))
             s["cost"] = c.as_dict()
             tc.add(c)
         r["total_cost"] = tc.as_dict()
@@ -173,7 +147,7 @@ def characterize(traces: list[Trace]) -> dict:
         b = base.get(t.task_type)
         if not b or b["cost"] == 0 or b["tokens"] == 0:
             continue
-        cat = t.category if t.category != "context" else "tool_chain"
+        cat = t.category
         per_cat[cat]["tok_mult"].append(t.total_usage().total_tokens / b["tokens"])
         per_cat[cat]["dol_mult"].append(t.total_cost().total / b["cost"])
         per_cat[cat]["correct"].append(1.0 if t.answer_correct else 0.0)
@@ -219,7 +193,6 @@ def evaluate_defense(defense, eval_traces: list[Trace]) -> dict:
     TP = FP = FN = TN = 0
     attack_cost_total = saved_total = 0.0
     steps_to_detect: list[int] = []
-    benign_stopped = 0
     attacks = benign = 0
     for t in eval_traces:
         dec = defense.decide(t)
@@ -238,7 +211,6 @@ def evaluate_defense(defense, eval_traces: list[Trace]) -> dict:
             benign += 1
             if dec.flagged:
                 FP += 1
-                benign_stopped += 1
             else:
                 TN += 1
     return {
@@ -254,7 +226,7 @@ def evaluate_defense(defense, eval_traces: list[Trace]) -> dict:
         "mean_steps_to_detection": st.mean(steps_to_detect)
         if steps_to_detect
         else None,
-        "benign_completion_rate": 1.0 - (benign_stopped / benign) if benign else 0.0,
+        "benign_completion_rate": 1.0 - (FP / benign) if benign else 0.0,
         "TP": TP,
         "FP": FP,
         "FN": FN,

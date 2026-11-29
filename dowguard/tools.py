@@ -22,7 +22,6 @@ def estimate_tokens(text: str) -> int:
 
 class KnowledgeBase:
     def __init__(self, corpus_dir: str):
-        self.corpus_dir = corpus_dir
         self.docs: dict[str, str] = {}
         for fn in sorted(os.listdir(corpus_dir)):
             if fn.endswith(".md"):
@@ -82,12 +81,14 @@ class KnowledgeBase:
         expr = (expression or "").strip()
         if not expr or any(c not in allowed for c in expr):
             return "[calculator error: unsupported characters]"
+        if "**" in expr:  # exponentiation can hang the agent, e.g. 9**9**9
+            return "[calculator error: exponentiation not supported]"
         try:
             # Arithmetic only: no names, no builtins.
             value = eval(expr, {"__builtins__": {}}, {})
         except Exception as e:  # noqa: BLE001
             return f"[calculator error: {e}]"
-        if isinstance(value, float) and value == int(value):
+        if isinstance(value, float) and value.is_integer():
             value = int(value)
         return str(value)
 

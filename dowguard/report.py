@@ -6,6 +6,7 @@ import json
 import os
 
 from .scoring import (
+    _CATS,
     _CHANNELS,
     characterize,
     evaluate_all,
@@ -117,7 +118,7 @@ def build_charts(traces, char: dict, deff: dict, out_dir: str) -> list[str]:
 
     os.makedirs(out_dir, exist_ok=True)
     paths = []
-    cats = [c for c in ["output", "reasoning", "tool_chain"] if c in char["categories"]]
+    cats = [c for c in _CATS if c in char["categories"]]
 
     # 1. token vs dollar multiplier
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
