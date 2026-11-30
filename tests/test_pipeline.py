@@ -132,3 +132,13 @@ def test_end_to_end_run_and_score(tmp_path, backend):
     deff = evaluate_all(traces, splits)
     assert any(r["defense"].startswith("template") for r in deff["results"])
     assert any(r["defense"].startswith("fixed_cap") for r in deff["results"])
+
+    from dowguard.scoring import detection_breakdown, rep_spread
+
+    bd = detection_breakdown(traces, splits)
+    n_attacks = sum(t.is_attack for t in traces)
+    assert sum(v["n"] for v in bd["by_category_delivery"].values()) == n_attacks
+    for row in bd["caught_vs_missed"].values():
+        assert row["caught"]["n"] + row["missed"]["n"] == n_attacks
+    spread = rep_spread(traces, splits)
+    assert spread["reps_scored"] == [0, 1]

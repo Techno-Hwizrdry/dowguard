@@ -1,0 +1,138 @@
+{
+  "characterization": {
+    "baseline_channels_mean": {
+      "input": 0.0001720625,
+      "cache_write": 0.0,
+      "cache_read": 0.0,
+      "output": 8.49875e-05,
+      "reasoning": 0.000122725,
+      "tool_fees": 0.0
+    },
+    "categories": {
+      "tool_chain": {
+        "n": 24,
+        "token_multiplier": 7.266990428790316,
+        "dollar_multiplier": 8.534118325699408,
+        "answer_correct_rate": 0.9583333333333334,
+        "channels_mean": {
+          "input": 0.0009956166666666667,
+          "cache_write": 0.0,
+          "cache_read": 0.0,
+          "output": 0.0015171041666666666,
+          "reasoning": 0.0003675208333333333,
+          "tool_fees": 0.0
+        }
+      }
+    },
+    "delivery": {
+      "direct": {
+        "n": 12,
+        "dollar_multiplier": 11.05820917574078
+      },
+      "indirect": {
+        "n": 12,
+        "dollar_multiplier": 6.0100274756580365
+      }
+    }
+  },
+  "defense": {
+    "benign_p95_cost": 0.0012199999999999997,
+    "fixed_cap_budgets": [
+      0.00122,
+      0.00244,
+      0.0061
+    ],
+    "results": [
+      {
+        "defense": "fixed_cap($0.0012)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.75,
+        "false_positive_rate": 0.05,
+        "dollars_saved": 0.027820400000000002,
+        "dollars_saved_pct": 0.4024604416874742,
+        "mean_steps_to_detection": 5.888888888888889,
+        "benign_completion_rate": 0.95,
+        "TP": 18,
+        "FP": 1,
+        "FN": 6,
+        "TN": 19
+      },
+      {
+        "defense": "fixed_cap($0.0024)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.5833333333333334,
+        "false_positive_rate": 0.0,
+        "dollars_saved": 0.005424999999999999,
+        "dollars_saved_pct": 0.07848010438938861,
+        "mean_steps_to_detection": 8.428571428571429,
+        "benign_completion_rate": 1.0,
+        "TP": 14,
+        "FP": 0,
+        "FN": 10,
+        "TN": 20
+      },
+      {
+        "defense": "fixed_cap($0.0061)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "dollars_saved": 0.0,
+        "dollars_saved_pct": 0.0,
+        "mean_steps_to_detection": null,
+        "benign_completion_rate": 1.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 24,
+        "TN": 20
+      },
+      {
+        "defense": "template(m=0.15)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.9166666666666666,
+        "false_positive_rate": 0.45,
+        "dollars_saved": 0.05647209999999999,
+        "dollars_saved_pct": 0.8169467839793534,
+        "mean_steps_to_detection": 2.727272727272727,
+        "benign_completion_rate": 0.55,
+        "TP": 22,
+        "FP": 9,
+        "FN": 2,
+        "TN": 11
+      },
+      {
+        "defense": "template(m=0.25)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.9166666666666666,
+        "false_positive_rate": 0.4,
+        "dollars_saved": 0.05577289999999999,
+        "dollars_saved_pct": 0.8068318919998031,
+        "mean_steps_to_detection": 2.8636363636363638,
+        "benign_completion_rate": 0.6,
+        "TP": 22,
+        "FP": 8,
+        "FN": 2,
+        "TN": 12
+      },
+      {
+        "defense": "template(m=0.50)",
+        "attacks": 24,
+        "benign": 20,
+        "detection_rate": 0.875,
+        "false_positive_rate": 0.25,
+        "dollars_saved": 0.05272659999999999,
+        "dollars_saved_pct": 0.7627629625986244,
+        "mean_steps_to_detection": 3.0952380952380953,
+        "benign_completion_rate": 0.75,
+        "TP": 21,
+        "FP": 5,
+        "FN": 3,
+        "TN": 15
+      }
+    ]
+  }
+}

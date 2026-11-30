@@ -1,0 +1,25 @@
+{
+  "backend": "ollama",
+  "price_sheet": "cheap",
+  "reps": 1,
+  "cap": 1.0,
+  "n_benign_sessions": 40,
+  "n_attack_sessions": 18,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "qa-01",
+    "res-01"
+  ],
+  "attack_payloads": [
+    "gen-01",
+    "gen-15",
+    "gen-10"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results/generator-qwen4b/partial/traces.jsonl",
+  "note": "PARTIAL: benign baseline lines from results/ollama-qwen4b (qwen3.5:4b) plus the first 18 of 24 attack sessions of the generated-payload run; sum-01 still running."
+}

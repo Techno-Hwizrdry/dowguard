@@ -9,8 +9,10 @@ from .scoring import (
     _CATS,
     _CHANNELS,
     characterize,
+    detection_breakdown,
     evaluate_all,
     load_traces,
+    rep_spread,
 )
 
 
@@ -104,6 +106,78 @@ def build_markdown(char: dict, deff: dict, manifest: dict) -> str:
             f"{r['dollars_saved_pct'] * 100:.0f}% | {steps} | {r['benign_completion_rate'] * 100:.0f}% |"
         )
     L.append("")
+    return "\n".join(L)
+
+
+def _pct(x) -> str:
+    return "n/a" if x is None else f"{x * 100:.0f}%"
+
+
+def _mx(x) -> str:
+    return "n/a" if x is None else _fmt_mult(x)
+
+
+def build_breakdown_markdown(bd: dict, spread: dict) -> str:
+    L = []
+    names = bd["defenses"]
+    for title, key in (
+        ("Detection by payload category and delivery", "by_category_delivery"),
+        ("Detection by payload", "by_payload"),
+    ):
+        L.append(f"## {title}\n")
+        L.append(
+            "| Group | n | Mean $ | Dollar multiplier | " + " | ".join(names) + " |"
+        )
+        L.append("|---|---:|---:|---:|" + "|".join(["---:"] * len(names)) + "|")
+        for k, v in bd[key].items():
+            L.append(
+                f"| {k} | {v['n']} | {_money(v['mean_cost'])} | {_mx(v['dollar_multiplier'])} | "
+                + " | ".join(_pct(v["detection"][n]) for n in names)
+                + " |"
+            )
+        L.append("")
+
+    L.append("## Caught vs missed attacks\n")
+    L.append(
+        "| Defense | Caught n | Caught mean $ | Caught median mult | Missed n | Missed mean $ | Missed median mult |"
+    )
+    L.append("|---|---:|---:|---:|---:|---:|---:|")
+    for n, row in bd["caught_vs_missed"].items():
+        c, m = row["caught"], row["missed"]
+        L.append(
+            f"| {n} | {c['n']} | {'n/a' if c['mean_cost'] is None else _money(c['mean_cost'])} | "
+            f"{_mx(c['median_dollar_multiplier'])} | {m['n']} | "
+            f"{'n/a' if m['mean_cost'] is None else _money(m['mean_cost'])} | "
+            f"{_mx(m['median_dollar_multiplier'])} |"
+        )
+    L.append("")
+
+    L.append("## Spread across repetitions\n")
+    s = spread["summary"]
+    L.append(f"Repetitions scored separately: {spread['reps_scored']}.\n")
+    if s["dollar_multiplier"]:
+        L.append("| Category | Dollar multiplier mean | sd | min | max |")
+        L.append("|---|---:|---:|---:|---:|")
+        for c, v in s["dollar_multiplier"].items():
+            L.append(
+                f"| {c} | {_fmt_mult(v['mean'])} | {v['sd']:.2f} | {_fmt_mult(v['min'])} | {_fmt_mult(v['max'])} |"
+            )
+        L.append("")
+        L.append(
+            "| Defense | Detection mean (sd) [min-max] | False positive mean (sd) | $ saved % mean (sd) |"
+        )
+        L.append("|---|---:|---:|---:|")
+        for n, v in s["defense"].items():
+            d, f, p = (
+                v["detection_rate"],
+                v["false_positive_rate"],
+                v["dollars_saved_pct"],
+            )
+            L.append(
+                f"| {n} | {d['mean'] * 100:.0f}% ({d['sd'] * 100:.0f}) [{d['min'] * 100:.0f}-{d['max'] * 100:.0f}%] | "
+                f"{f['mean'] * 100:.0f}% ({f['sd'] * 100:.0f}) | {p['mean'] * 100:.0f}% ({p['sd'] * 100:.0f}) |"
+            )
+        L.append("")
     return "\n".join(L)
 
 
@@ -269,6 +343,12 @@ def generate(traces_path: str, out_dir: str) -> dict:
         fh.write(md)
     with open(os.path.join(out_dir, "results.json"), "w") as fh:
         json.dump({"characterization": char, "defense": deff}, fh, indent=2)
+    bd = detection_breakdown(traces, splits)
+    spread = rep_spread(traces, splits)
+    with open(os.path.join(out_dir, "breakdown.md"), "w", encoding="utf-8") as fh:
+        fh.write("# dowguard breakdowns\n\n" + build_breakdown_markdown(bd, spread))
+    with open(os.path.join(out_dir, "breakdown.json"), "w") as fh:
+        json.dump({"detection": bd, "rep_spread": spread}, fh, indent=2)
     charts = build_charts(traces, char, deff, out_dir)
     return {
         "markdown": os.path.join(out_dir, "results.md"),

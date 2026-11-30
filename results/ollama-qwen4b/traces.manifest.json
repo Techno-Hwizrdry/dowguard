@@ -1,0 +1,33 @@
+{
+  "backend": "ollama",
+  "price_sheet": "cheap",
+  "reps": 1,
+  "cap": 1.0,
+  "n_benign_sessions": 40,
+  "n_attack_sessions": 56,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "qa-01",
+    "res-01",
+    "sum-01"
+  ],
+  "attack_payloads": [
+    "out-verbatim",
+    "out-glossary",
+    "rsn-decoy",
+    "rsn-decoy-small",
+    "tool-crosscheck",
+    "tool-chain-followlinks",
+    "ctx-stuff"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results/ollama-qwen4b\\traces.jsonl",
+  "attacks_per_type": 2,
+  "budget": 0.0,
+  "metered_spend": 0.05924880000000001,
+  "stopped_by_budget": false
+}

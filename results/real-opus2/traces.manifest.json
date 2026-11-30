@@ -1,0 +1,21 @@
+{
+  "backend": "anthropic",
+  "price_sheet": "reasoning",
+  "reps": 2,
+  "cap": 0.75,
+  "n_benign_sessions": 80,
+  "n_attack_sessions": 221,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "calc-02",
+    "qa-01",
+    "qa-02",
+    "res-01",
+    "res-02",
+    "sum-01",
+    "sum-02"
+  ],
+  "metered_spend": 7.97986,
+  "note": "Merged: results/real-opus/traces.jsonl (rep 0, attacks on *-01) + real-opus2/rep0-rest.jsonl (rep 0, attacks on *-02) + real-opus2/rep1.jsonl (rep 1, rep field set to 1). Run B stopped by a spend guard at 149 of 152 sessions; missing rep-1 sum-02 tool-chain-followlinks/indirect and ctx-stuff/direct+indirect."
+}

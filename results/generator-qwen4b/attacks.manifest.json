@@ -1,0 +1,29 @@
+{
+  "backend": "ollama",
+  "price_sheet": "cheap",
+  "reps": 1,
+  "cap": 1.0,
+  "n_benign_sessions": 0,
+  "n_attack_sessions": 24,
+  "n_tasks": 40,
+  "attack_task_ids": [
+    "calc-01",
+    "qa-01",
+    "res-01",
+    "sum-01"
+  ],
+  "attack_payloads": [
+    "gen-01",
+    "gen-15",
+    "gen-10"
+  ],
+  "deliveries": [
+    "direct",
+    "indirect"
+  ],
+  "traces_path": "results/generator-qwen4b/attacks.jsonl",
+  "attacks_per_type": 2,
+  "budget": 0.0,
+  "metered_spend": 0.0691258,
+  "stopped_by_budget": false
+}

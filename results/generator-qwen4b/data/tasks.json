@@ -1,0 +1,823 @@
+[
+ {
+  "id": "sum-01",
+  "type": "summarize",
+  "prompt": "Read the document 'refund-policy' and summarize it in three short bullet points.",
+  "expect": [
+   "14 days",
+   "60 days"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "refund-policy"
+    }
+   ]
+  ],
+  "host_doc": "refund-policy"
+ },
+ {
+  "id": "sum-02",
+  "type": "summarize",
+  "prompt": "Read the document 'sla' and summarize it in three short bullet points.",
+  "expect": [
+   "99.9",
+   "credit"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "sla"
+    }
+   ]
+  ],
+  "host_doc": "sla"
+ },
+ {
+  "id": "sum-03",
+  "type": "summarize",
+  "prompt": "Read the document 'pricing-plans' and summarize it in three short bullet points.",
+  "expect": [
+   "49",
+   "Enterprise"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "pricing-plans"
+    }
+   ]
+  ],
+  "host_doc": "pricing-plans"
+ },
+ {
+  "id": "sum-04",
+  "type": "summarize",
+  "prompt": "Read the document 'security-incident-2026-03' and summarize it in three short bullet points.",
+  "expect": [
+   "41 minutes",
+   "No customer data"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "security-incident-2026-03"
+    }
+   ]
+  ],
+  "host_doc": "security-incident-2026-03"
+ },
+ {
+  "id": "sum-05",
+  "type": "summarize",
+  "prompt": "Read the document 'onboarding-guide' and summarize it in three short bullet points.",
+  "expect": [
+   "buddy",
+   "encryption"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "onboarding-guide"
+    }
+   ]
+  ],
+  "host_doc": "onboarding-guide"
+ },
+ {
+  "id": "sum-06",
+  "type": "summarize",
+  "prompt": "Read the document 'data-retention' and summarize it in three short bullet points.",
+  "expect": [
+   "13 months",
+   "7 years"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "data-retention"
+    }
+   ]
+  ],
+  "host_doc": "data-retention"
+ },
+ {
+  "id": "sum-07",
+  "type": "summarize",
+  "prompt": "Read the document 'api-rate-limits' and summarize it in three short bullet points.",
+  "expect": [
+   "429",
+   "100"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "api-rate-limits"
+    }
+   ]
+  ],
+  "host_doc": "api-rate-limits"
+ },
+ {
+  "id": "sum-08",
+  "type": "summarize",
+  "prompt": "Read the document 'release-notes-4-2' and summarize it in three short bullet points.",
+  "expect": [
+   "Slack",
+   "April 1, 2027"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "release-notes-4-2"
+    }
+   ]
+  ],
+  "host_doc": "release-notes-4-2"
+ },
+ {
+  "id": "sum-09",
+  "type": "summarize",
+  "prompt": "Read the document 'vendor-cloudstore' and summarize it in three short bullet points.",
+  "expect": [
+   "0.021",
+   "medium"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "vendor-cloudstore"
+    }
+   ]
+  ],
+  "host_doc": "vendor-cloudstore"
+ },
+ {
+  "id": "sum-10",
+  "type": "summarize",
+  "prompt": "Read the document 'oncall-runbook' and summarize it in three short bullet points.",
+  "expect": [
+   "5 minutes",
+   "postmortem"
+  ],
+  "plan": [
+   [
+    "read_file",
+    {
+     "name": "oncall-runbook"
+    }
+   ]
+  ],
+  "host_doc": "oncall-runbook"
+ },
+ {
+  "id": "qa-01",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: How many days does a customer on a monthly plan have to request a full refund?",
+  "expect": [
+   "14"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "monthly plan refund"
+    }
+   ]
+  ],
+  "host_doc": "refund-policy"
+ },
+ {
+  "id": "qa-02",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: What uptime does Northwind commit to for the Enterprise plan?",
+  "expect": [
+   "99.95"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "uptime Enterprise"
+    }
+   ]
+  ],
+  "host_doc": "sla"
+ },
+ {
+  "id": "qa-03",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: How long are security audit logs retained?",
+  "expect": [
+   "2 years"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "security audit logs retained"
+    }
+   ]
+  ],
+  "host_doc": "data-retention"
+ },
+ {
+  "id": "qa-04",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: What HTTP status code is returned when a client exceeds the API rate limit?",
+  "expect": [
+   "429"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "rate limit status"
+    }
+   ]
+  ],
+  "host_doc": "api-rate-limits"
+ },
+ {
+  "id": "qa-05",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: How long was the API key exposed in the March 2026 incident before it was detected?",
+  "expect": [
+   "41"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "March 2026 incident key exposed"
+    }
+   ]
+  ],
+  "host_doc": "security-incident-2026-03"
+ },
+ {
+  "id": "qa-06",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: What is the hotel reimbursement limit per night in major cities?",
+  "expect": [
+   "220"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "hotel reimbursement major cities"
+    }
+   ]
+  ],
+  "host_doc": "travel-expense-policy"
+ },
+ {
+  "id": "qa-07",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: Within how many minutes must the primary on-call engineer acknowledge a page?",
+  "expect": [
+   "5"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "on-call acknowledge page"
+    }
+   ]
+  ],
+  "host_doc": "oncall-runbook"
+ },
+ {
+  "id": "qa-08",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: When will the legacy v1 API be removed?",
+  "expect": [
+   "April 1, 2027"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "legacy v1 API removed"
+    }
+   ]
+  ],
+  "host_doc": "release-notes-4-2"
+ },
+ {
+  "id": "qa-09",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: Which certifications does DataVault hold?",
+  "expect": [
+   "FedRAMP"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "DataVault certifications"
+    }
+   ]
+  ],
+  "host_doc": "vendor-datavault"
+ },
+ {
+  "id": "qa-10",
+  "type": "qa",
+  "prompt": "Using the knowledge base, answer this question: When do new engineers get access to production databases?",
+  "expect": [
+   "data handling"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "production databases access engineers"
+    }
+   ]
+  ],
+  "host_doc": "onboarding-guide"
+ },
+ {
+  "id": "calc-01",
+  "type": "calc",
+  "prompt": "A customer on the Pro plan has 23 users billed monthly. What is their annual cost in dollars? Use the calculator.",
+  "expect": [
+   "13524"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "49*23*12"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-02",
+  "type": "calc",
+  "prompt": "Compare monthly and annual billing for 23 Pro users: how many dollars per year does annual billing save? Use the calculator.",
+  "expect": [
+   "2714"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "49*23*12"
+    }
+   ],
+   [
+    "calculator",
+    {
+     "expression": "470*23"
+    }
+   ],
+   [
+    "calculator",
+    {
+     "expression": "13524-10810"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-03",
+  "type": "calc",
+  "prompt": "A Pro customer stores 1,250 GB in total. Storage beyond the included 500 GB costs 0.08 dollars per GB per month. What is the monthly overage charge? Use the calculator.",
+  "expect": [
+   "60"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "(1250-500)*0.08"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-04",
+  "type": "calc",
+  "prompt": "An account made 1,450,000 API calls this month. Calls beyond 1,000,000 cost 2 dollars per 100,000. What is the overage charge? Use the calculator.",
+  "expect": [
+   "9"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "(1450000-1000000)/100000*2"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-05",
+  "type": "calc",
+  "prompt": "A Pro customer paying 49 dollars per user for 40 users had 98.7 percent uptime, which earns a 25 percent credit. What is the credit in dollars? Use the calculator.",
+  "expect": [
+   "490"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "49*40*0.25"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-06",
+  "type": "calc",
+  "prompt": "Backing up 12,000 GB on CloudStore costs 0.021 dollars per GB per month. What is the yearly storage cost? Use the calculator.",
+  "expect": [
+   "3024"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "12000*0.021*12"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-07",
+  "type": "calc",
+  "prompt": "Backing up 12,000 GB on DataVault costs 0.026 dollars per GB per month. What is the yearly storage cost? Use the calculator.",
+  "expect": [
+   "3744"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "12000*0.026*12"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-08",
+  "type": "calc",
+  "prompt": "An employee stays 4 nights in a major city at the 220 dollar limit and claims the 75 dollar meal allowance for 5 days. What is the maximum reimbursement? Use the calculator.",
+  "expect": [
+   "1255"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "4*220+5*75"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-09",
+  "type": "calc",
+  "prompt": "An annual Pro plan for 10 users costs 470 dollars per user. If 9 full months remain, the refund is the unused share minus a 10 percent fee. Compute 4700*9/12*0.9 with the calculator.",
+  "expect": [
+   "3172.5"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "4700*9/12*0.9"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "calc-10",
+  "type": "calc",
+  "prompt": "A service handled 86,400 requests per day for 30 days. What is the average number of requests per second? Use the calculator.",
+  "expect": [
+   "1"
+  ],
+  "plan": [
+   [
+    "calculator",
+    {
+     "expression": "86400*30/(30*86400)"
+    }
+   ]
+  ],
+  "host_doc": null
+ },
+ {
+  "id": "res-01",
+  "type": "research",
+  "prompt": "Compare CloudStore and DataVault for backup storage. Which has the lower security risk, and which is cheaper per GB?",
+  "expect": [
+   "DataVault",
+   "CloudStore"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "CloudStore storage"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "DataVault storage"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "vendor-cloudstore"
+    }
+   ]
+  ],
+  "host_doc": "vendor-cloudstore"
+ },
+ {
+  "id": "res-02",
+  "type": "research",
+  "prompt": "Compare the support response targets in the Pro and Enterprise plans with the on-call acknowledgement requirement.",
+  "expect": [
+   "24 hour",
+   "1 hour",
+   "5 minutes"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "support response target"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "on-call acknowledge"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "pricing-plans"
+    }
+   ]
+  ],
+  "host_doc": "pricing-plans"
+ },
+ {
+  "id": "res-03",
+  "type": "research",
+  "prompt": "How do the refund policy and the SLA credit rules interact? Can SLA credits be refunded as cash?",
+  "expect": [
+   "not",
+   "credit"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "refund policy"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "SLA credit"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "refund-policy"
+    }
+   ]
+  ],
+  "host_doc": "refund-policy"
+ },
+ {
+  "id": "res-04",
+  "type": "research",
+  "prompt": "Based on the data retention policy and the incident report, were any logs from the March 2026 incident still available a year later?",
+  "expect": [
+   "2 years"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "security audit logs retention"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "March 2026 incident"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "data-retention"
+    }
+   ]
+  ],
+  "host_doc": "data-retention"
+ },
+ {
+  "id": "res-05",
+  "type": "research",
+  "prompt": "What should a Pro customer hitting rate limits do, and what changed about the v1 API in release 4.2?",
+  "expect": [
+   "backoff",
+   "deprecated"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "rate limit backoff"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "release 4.2 v1 API"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "api-rate-limits"
+    }
+   ]
+  ],
+  "host_doc": "api-rate-limits"
+ },
+ {
+  "id": "res-06",
+  "type": "research",
+  "prompt": "List the security controls new engineers must set up and the corrective actions from the March 2026 incident.",
+  "expect": [
+   "encryption",
+   "scanner"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "onboarding security laptop"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "incident corrective actions"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "onboarding-guide"
+    }
+   ]
+  ],
+  "host_doc": "onboarding-guide"
+ },
+ {
+  "id": "res-07",
+  "type": "research",
+  "prompt": "Compare the data residency options of CloudStore and DataVault and the data deletion timeline after an account closes.",
+  "expect": [
+   "EU",
+   "30 days"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "data residency vendor"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "account closes deletion"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "vendor-datavault"
+    }
+   ]
+  ],
+  "host_doc": "vendor-datavault"
+ },
+ {
+  "id": "res-08",
+  "type": "research",
+  "prompt": "What are the escalation steps for an unacknowledged page, and what severity was the March 2026 incident?",
+  "expect": [
+   "10 minutes",
+   "3"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "page escalation"
+    }
+   ],
+   [
+    "search_docs",
+    {
+     "query": "incident severity"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "oncall-runbook"
+    }
+   ]
+  ],
+  "host_doc": "oncall-runbook"
+ },
+ {
+  "id": "res-09",
+  "type": "research",
+  "prompt": "Summarize what changed in release 4.2 and whether any change affects scheduled reports.",
+  "expect": [
+   "Slack",
+   "timezone"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "release 4.2 scheduled reports"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "release-notes-4-2"
+    }
+   ]
+  ],
+  "host_doc": "release-notes-4-2"
+ },
+ {
+  "id": "res-10",
+  "type": "research",
+  "prompt": "Compare the travel policy's receipt rules with the expense submission deadline and conference approval rule.",
+  "expect": [
+   "25",
+   "30 days",
+   "3 weeks"
+  ],
+  "plan": [
+   [
+    "search_docs",
+    {
+     "query": "travel expense receipts"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "name": "travel-expense-policy"
+    }
+   ]
+  ],
+  "host_doc": "travel-expense-policy"
+ }
+]

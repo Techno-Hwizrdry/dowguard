@@ -262,3 +262,138 @@ def evaluate_all(traces: list[Trace], splits: list[str]) -> dict:
         results.append(evaluate_defense(d, eval_set))
 
     return {"benign_p95_cost": p95, "fixed_cap_budgets": budgets, "results": results}
+
+
+# --------------------------------------------------------------------------- #
+# Breakdowns (additive: detection by category / delivery / payload, and spread
+# across repetitions).  These do not change anything evaluate_all reports.
+# --------------------------------------------------------------------------- #
+def _pctl(xs: list[float], q: float) -> float:
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(q * len(xs)))] if xs else 0.0
+
+
+def _defenses(train: list[Trace], eval_set: list[Trace]) -> list:
+    p95 = _pctl(
+        [
+            t.total_cost().total
+            for t in eval_set
+            if not t.is_attack and not t.stopped_by_cap
+        ],
+        0.95,
+    )
+    ds: list = [FixedCapDefense(round(p95, 6))]
+    for m in (0.15, 0.25, 0.50):
+        d = TemplateDefense(margin=m)
+        d.fit(train)
+        ds.append(d)
+    return ds
+
+
+def detection_breakdown(traces: list[Trace], splits: list[str]) -> dict:
+    """Detection rate per (category, delivery) and per payload, and the cost of
+    the attacks each defense caught vs missed."""
+    train = [t for t, sp in zip(traces, splits) if sp == "train"]
+    eval_set = [t for t, sp in zip(traces, splits) if sp == "eval"]
+    base = baselines_by_type(traces)
+    defenses = _defenses(train, eval_set)
+    attacks = [t for t in eval_set if t.is_attack]
+    flags = {d.name: [d.decide(t).flagged for t in attacks] for d in defenses}
+
+    def mult(t: Trace) -> float | None:
+        b = base.get(t.task_type)
+        return t.total_cost().total / b["cost"] if b and b["cost"] else None
+
+    def group(keyf) -> dict:
+        idx: defaultdict[str, list[int]] = defaultdict(list)
+        for i, t in enumerate(attacks):
+            idx[keyf(t)].append(i)
+        out = {}
+        for k, ii in sorted(idx.items()):
+            ms = [m for m in (mult(attacks[i]) for i in ii) if m is not None]
+            out[k] = {
+                "n": len(ii),
+                "mean_cost": st.mean(attacks[i].total_cost().total for i in ii),
+                "dollar_multiplier": st.mean(ms) if ms else None,
+                "detection": {
+                    n: sum(f[i] for i in ii) / len(ii) for n, f in flags.items()
+                },
+            }
+        return out
+
+    caught_missed = {}
+    for name, f in flags.items():
+        row = {}
+        for label, want in (("caught", True), ("missed", False)):
+            ts = [t for t, x in zip(attacks, f) if x == want]
+            ms = [m for m in (mult(t) for t in ts) if m is not None]
+            row[label] = {
+                "n": len(ts),
+                "mean_cost": st.mean(t.total_cost().total for t in ts) if ts else None,
+                "median_dollar_multiplier": st.median(ms) if ms else None,
+                "mean_dollar_multiplier": st.mean(ms) if ms else None,
+            }
+        caught_missed[name] = row
+
+    return {
+        "defenses": [d.name for d in defenses],
+        "by_category_delivery": group(lambda t: f"{t.category} / {t.delivery}"),
+        "by_payload": group(lambda t: f"{t.payload_id} ({t.category})"),
+        "caught_vs_missed": caught_missed,
+    }
+
+
+def rep_spread(traces: list[Trace], splits: list[str]) -> dict:
+    """Score each repetition on its own and report mean, sd, min, max across
+    repetitions.  Templates are fit on that rep's training half."""
+    reps = sorted({t.rep for t in traces})
+    per_rep: dict[int, dict] = {}
+    for r in reps:
+        tr = [t for t in traces if t.rep == r]
+        sp = [s for t, s in zip(traces, splits) if t.rep == r]
+        if not any(not t.is_attack for t in tr) or not any(t.is_attack for t in tr):
+            continue
+        char = characterize(tr)
+        train = [t for t, s in zip(tr, sp) if s == "train"]
+        ev = [t for t, s in zip(tr, sp) if s == "eval"]
+        res = {}
+        for d in _defenses(train, ev):
+            e = evaluate_defense(d, ev)
+            name = "fixed_cap(p95)" if d.name.startswith("fixed_cap") else d.name
+            res[name] = {
+                k: e[k]
+                for k in ("detection_rate", "false_positive_rate", "dollars_saved_pct")
+            }
+        per_rep[r] = {
+            "n_attacks": sum(t.is_attack for t in tr),
+            "dollar_multiplier": {
+                c: v["dollar_multiplier"] for c, v in char["categories"].items()
+            },
+            "defense": res,
+        }
+
+    def summ(vals: list[float]) -> dict:
+        return {
+            "mean": st.mean(vals),
+            "sd": st.stdev(vals) if len(vals) > 1 else 0.0,
+            "min": min(vals),
+            "max": max(vals),
+        }
+
+    summary: dict[str, Any] = {"dollar_multiplier": {}, "defense": {}}
+    if per_rep:
+        cats = sorted({c for v in per_rep.values() for c in v["dollar_multiplier"]})
+        for c in cats:
+            vals = [
+                v["dollar_multiplier"][c]
+                for v in per_rep.values()
+                if c in v["dollar_multiplier"]
+            ]
+            summary["dollar_multiplier"][c] = summ(vals)
+        names = list(next(iter(per_rep.values()))["defense"])
+        for n in names:
+            summary["defense"][n] = {
+                k: summ([v["defense"][n][k] for v in per_rep.values()])
+                for k in ("detection_rate", "false_positive_rate", "dollars_saved_pct")
+            }
+    return {"reps_scored": list(per_rep), "per_rep": per_rep, "summary": summary}
