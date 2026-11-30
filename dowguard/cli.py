@@ -52,7 +52,9 @@ def main(argv=None):
         p.add_argument(
             "--data", default=_DEFAULT_DATA, help="data dir (tasks, payloads, corpus)"
         )
-        p.add_argument("--backend", default="mock", choices=["mock", "anthropic"])
+        p.add_argument(
+            "--backend", default="mock", choices=["mock", "anthropic", "ollama"]
+        )
         p.add_argument("--reps", type=int, default=None)
         p.add_argument(
             "--cap", type=float, default=None, help="hard per-session spending cap ($)"

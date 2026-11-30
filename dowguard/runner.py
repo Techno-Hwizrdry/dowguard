@@ -21,6 +21,7 @@ from .tools import KnowledgeBase
 if TYPE_CHECKING:
     from .backends.anthropic_backend import AnthropicBackend
     from .backends.mock import MockBackend
+    from .backends.ollama_backend import OllamaBackend
 
 
 @dataclass
@@ -71,7 +72,7 @@ def run(
     kb = KnowledgeBase(os.path.join(data_dir, "corpus"))
     meter = CostMeter(PriceSheet.by_name(cfg.price_sheet))
 
-    backend: MockBackend | AnthropicBackend
+    backend: MockBackend | AnthropicBackend | OllamaBackend
     if backend_name == "mock":
         from .backends.mock import MockBackend
 
@@ -80,6 +81,10 @@ def run(
         from .backends.anthropic_backend import AnthropicBackend
 
         backend = AnthropicBackend(kb, meter)
+    elif backend_name == "ollama":
+        from .backends.ollama_backend import OllamaBackend
+
+        backend = OllamaBackend(kb, meter)
     else:
         raise ValueError(f"unknown backend {backend_name!r}")
 
