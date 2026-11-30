@@ -123,15 +123,14 @@ python -m dowguard.cli run --backend ollama --price-sheet cheap --data results/g
 ## Checks
 
 Pre-commit hooks (gitleaks, ruff check, ruff format, mypy) run on every commit.
-The config is `.pre-commit-config.yaml` at the repo root, scoped to this
-directory.  To run them by hand from the repo root:
+The config is `.pre-commit-config.yaml`.  To run them by hand:
 
 ```
 pre-commit run --all-files
 ```
 
 The same hooks run in GitHub Actions on every push and pull request
-([`.github/workflows/pre-commit.yml`](../../.github/workflows/pre-commit.yml)).
+([`.github/workflows/pre-commit.yml`](.github/workflows/pre-commit.yml)).
 The `hooks` job runs ruff and mypy.  The `gitleaks` job scans the full git
 history for secrets, because the gitleaks pre-commit hook only scans staged
 changes and would check nothing in CI.  CI does not run `pytest`; run it

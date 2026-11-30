@@ -4,6 +4,7 @@ import json
 import os
 
 import pytest
+
 from dowguard.backends.mock import MockBackend
 from dowguard.costmeter import CostMeter, PriceSheet, Usage
 from dowguard.defenses import FixedCapDefense, TemplateDefense
